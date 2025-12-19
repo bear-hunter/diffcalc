@@ -16,12 +16,14 @@ A full-stack symbolic mathematics calculator featuring **derivatives**, **integr
 ## ✨ Features
 
 ### Mathematical Operations
+
 - **Derivatives** – Standard, nth-order, and partial derivatives
 - **Integrals** – Indefinite and definite integration with bounds
 - **Limits** – Left, right, and two-sided limits (including at infinity)
 - **Series** – Taylor and Maclaurin series expansions
 
 ### User Experience
+
 - 📝 Step-by-step solutions with rule explanations
 - 🎨 Beautiful LaTeX rendering via KaTeX
 - 🔄 Alternative forms (expanded, factored, simplified)
@@ -37,9 +39,9 @@ A full-stack symbolic mathematics calculator featuring **derivatives**, **integr
 │                    Next.js 16 + React 19                    │
 │                    (Bun Package Manager)                    │
 │                                                             │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │ InputPanel  │  │ ResultPanel │  │     StepsPanel      │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │ InputPanel  │  │ ResultPanel │  │     StepsPanel      │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
 │           │              ▲                   ▲              │
 │           └──────────────┴───────────────────┘              │
 │                          │                                  │
@@ -53,15 +55,15 @@ A full-stack symbolic mathematics calculator featuring **derivatives**, **integr
 │                         Backend                             │
 │                   FastAPI + Python 3.10+                    │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │                      Routers                          │  │
-│  │  /api/derivative  /api/integral  /api/analysis        │  │
-│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                      Routers                         │   │
+│  │  /api/derivative  /api/integral  /api/analysis       │   │
+│  └──────────────────────────────────────────────────────┘   │
 │                          │                                  │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │                    CAS Engine                         │  │
-│  │               (SymPy + Step Generator)                │  │
-│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                    CAS Engine                        │   │
+│  │               (SymPy + Step Generator)               │   │
+│  └──────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -116,6 +118,7 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 The API will be available at:
+
 - **API**: http://localhost:8000
 - **Swagger Docs**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
@@ -135,27 +138,27 @@ The frontend will be available at http://localhost:3000
 
 ### Derivatives
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/derivative` | POST | Compute derivative |
-| `/api/derivative/nth` | POST | Compute nth derivative |
-| `/api/derivative/partial` | POST | Compute partial derivative |
+| Endpoint                  | Method | Description                |
+| ------------------------- | ------ | -------------------------- |
+| `/api/derivative`         | POST   | Compute derivative         |
+| `/api/derivative/nth`     | POST   | Compute nth derivative     |
+| `/api/derivative/partial` | POST   | Compute partial derivative |
 
 ### Integrals
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/integral` | POST | Compute indefinite integral |
-| `/api/integral/definite` | POST | Compute definite integral |
+| Endpoint                 | Method | Description                 |
+| ------------------------ | ------ | --------------------------- |
+| `/api/integral`          | POST   | Compute indefinite integral |
+| `/api/integral/definite` | POST   | Compute definite integral   |
 
 ### Analysis
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/analysis/limit` | POST | Compute limit |
-| `/api/analysis/series` | POST | Compute Taylor/Maclaurin series |
-| `/api/analysis/simplify` | POST | Simplify expression |
-| `/api/analysis/parse` | POST | Parse and validate expression |
+| Endpoint                 | Method | Description                     |
+| ------------------------ | ------ | ------------------------------- |
+| `/api/analysis/limit`    | POST   | Compute limit                   |
+| `/api/analysis/series`   | POST   | Compute Taylor/Maclaurin series |
+| `/api/analysis/simplify` | POST   | Simplify expression             |
+| `/api/analysis/parse`    | POST   | Parse and validate expression   |
 
 ### Example Request
 
@@ -201,13 +204,13 @@ curl -X POST "http://localhost:8000/api/derivative" \
 
 Mathematical expressions support:
 
-| Feature | Syntax | Example |
-|---------|--------|---------|
-| **Operators** | `+`, `-`, `*`, `/`, `^` or `**` | `x^2 + 3*x` |
-| **Functions** | `sin`, `cos`, `tan`, `exp`, `log`, `sqrt`, `ln` | `sin(x) + exp(x)` |
-| **Constants** | `pi`, `e`, `i` | `2*pi*x` |
-| **Multiple Variables** | `x`, `y`, `z`, etc. | `x^2*y^3` |
-| **Infinity** | `inf`, `-inf` | Used in limits/integrals |
+| Feature                | Syntax                                          | Example                  |
+| ---------------------- | ----------------------------------------------- | ------------------------ |
+| **Operators**          | `+`, `-`, `*`, `/`, `^` or `**`                 | `x^2 + 3*x`              |
+| **Functions**          | `sin`, `cos`, `tan`, `exp`, `log`, `sqrt`, `ln` | `sin(x) + exp(x)`        |
+| **Constants**          | `pi`, `e`, `i`                                  | `2*pi*x`                 |
+| **Multiple Variables** | `x`, `y`, `z`, etc.                             | `x^2*y^3`                |
+| **Infinity**           | `inf`, `-inf`                                   | Used in limits/integrals |
 
 ---
 
@@ -258,22 +261,24 @@ derivative-integration-calculator/
 ## 🛠️ Tech Stack Details
 
 ### Backend
-| Technology | Purpose |
-|------------|---------|
-| **FastAPI** | Modern async Python web framework |
-| **SymPy** | Symbolic mathematics library |
+
+| Technology   | Purpose                           |
+| ------------ | --------------------------------- |
+| **FastAPI**  | Modern async Python web framework |
+| **SymPy**    | Symbolic mathematics library      |
 | **Pydantic** | Data validation and serialization |
-| **Uvicorn** | ASGI server |
+| **Uvicorn**  | ASGI server                       |
 
 ### Frontend
-| Technology | Purpose |
-|------------|---------|
-| **Next.js 16** | React framework with App Router |
-| **React 19** | UI library with latest features |
-| **Bun** | Fast JavaScript runtime & package manager |
-| **TailwindCSS 4** | Utility-first CSS framework |
-| **KaTeX** | Fast LaTeX math rendering |
-| **TypeScript** | Type-safe JavaScript |
+
+| Technology        | Purpose                                   |
+| ----------------- | ----------------------------------------- |
+| **Next.js 16**    | React framework with App Router           |
+| **React 19**      | UI library with latest features           |
+| **Bun**           | Fast JavaScript runtime & package manager |
+| **TailwindCSS 4** | Utility-first CSS framework               |
+| **KaTeX**         | Fast LaTeX math rendering                 |
+| **TypeScript**    | Type-safe JavaScript                      |
 
 ---
 
@@ -290,6 +295,7 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 ### CORS Configuration
 
 The backend is configured to accept requests from:
+
 - `http://localhost:3000`
 - `http://127.0.0.1:3000`
 
@@ -332,10 +338,12 @@ bun lint
 This project serves as an experiment to evaluate:
 
 1. **Python + FastAPI** as a backend for compute-heavy mathematical operations
+
    - SymPy provides powerful symbolic math capabilities
    - FastAPI offers excellent async performance and auto-generated docs
 
 2. **Next.js 16 with React 19** for the frontend
+
    - Server components and App Router for modern patterns
    - React Compiler (babel-plugin-react-compiler) for automatic optimizations
 
